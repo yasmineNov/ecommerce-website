@@ -1,0 +1,1405 @@
+<html>
+<head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background: #f8f9fa;
+  color: #333;
+}
+
+.app {
+  min-height: 100vh;
+  background: #f8f9fa;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+  color: white;
+  padding: 16px 24px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.tab-btn {
+  background: rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tab-btn.active {
+  background: white;
+  color: #0066cc;
+  border-color: white;
+  font-weight: 500;
+}
+
+.tab-btn:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+.relative {
+  position: relative;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #ff4444;
+  color: white;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* Login Page */
+.login-container {
+  max-width: 400px;
+  margin: 60px auto;
+  background: white;
+  border-radius: 12px;
+  padding: 40px;
+  border: 1px solid #ddd;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.login-header h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+  color: #0066cc;
+}
+
+.login-header p {
+  color: #666;
+  font-size: 14px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #0066cc;
+  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+}
+
+.btn-login {
+  width: 100%;
+  padding: 12px;
+  background: #0066cc;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  transition: background 0.3s;
+  margin-top: 8px;
+}
+
+.btn-login:hover {
+  background: #0052a3;
+}
+
+.login-error {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+
+.login-info {
+  background: #d1ecf1;
+  color: #0c5460;
+  border: 1px solid #bee5eb;
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+
+.login-info strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* Landing Page */
+.hero {
+  background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+  color: white;
+  padding: 48px 24px;
+  text-align: center;
+  border-radius: 12px;
+  margin-bottom: 32px;
+}
+
+.hero h1 {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+.search-container {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.search-bar {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.search-bar button {
+  padding: 12px 24px;
+  background: #0066cc;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+
+.search-bar button:hover {
+  background: #0052a3;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.product-card {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.3s;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  transform: translateY(-4px);
+}
+
+.product-image {
+  width: 100%;
+  height: 160px;
+  background: linear-gradient(135deg, #e0e0e0 0%, #f5f5f5 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  color: #999;
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #ff4444;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.product-info {
+  padding: 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-name {
+  font-weight: 500;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.product-category {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 12px;
+}
+
+.product-price {
+  font-size: 18px;
+  font-weight: bold;
+  color: #0066cc;
+  margin-bottom: 12px;
+}
+
+.product-qty-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.qty-input {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: white;
+}
+
+.qty-input button {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: #0066cc;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+.qty-input button:hover {
+  background: #f0f0f0;
+}
+
+.qty-input span {
+  min-width: 20px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Admin Section */
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.admin-header h2 {
+  margin: 0;
+}
+
+.btn-logout {
+  padding: 10px 20px;
+  background: #ff4444;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  transition: background 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-logout:hover {
+  background: #dd0000;
+}
+
+.admin-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #ddd;
+}
+
+.admin-tab {
+  padding: 12px 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: #666;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.admin-tab.active {
+  color: #0066cc;
+  border-bottom-color: #0066cc;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.btn-primary {
+  padding: 12px 24px;
+  background: #0066cc;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  transition: background 0.3s;
+}
+
+.btn-primary:hover {
+  background: #0052a3;
+}
+
+.btn-secondary {
+  padding: 8px 16px;
+  background: #f0f0f0;
+  color: #333;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.btn-delete {
+  background: #ff4444;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.btn-delete:hover {
+  background: #dd0000;
+}
+
+.table-container {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.data-table th {
+  background: #f5f5f5;
+  padding: 12px;
+  text-align: left;
+  font-weight: 500;
+  border-bottom: 1px solid #ddd;
+}
+
+.data-table td {
+  padding: 12px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  color: #666;
+}
+
+.empty-state i {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+/* Cart Bar */
+.cart-bar {
+  background: white;
+  border-top: 1px solid #ddd;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.cart-summary {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.cart-total-info {
+  font-size: 16px;
+}
+
+.cart-total-info .label {
+  color: #666;
+  font-size: 13px;
+}
+
+.cart-total-info .amount {
+  font-size: 20px;
+  font-weight: bold;
+  color: #0066cc;
+}
+
+.checkout-btn {
+  padding: 12px 32px;
+  background: #0066cc;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  transition: background 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.checkout-btn:hover {
+  background: #0052a3;
+}
+
+.checkout-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+/* Checkout Page */
+.checkout-container {
+  max-width: 800px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 8px;
+  padding: 32px;
+  border: 1px solid #ddd;
+}
+
+.checkout-header {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.checkout-header h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.checkout-header p {
+  color: #666;
+}
+
+.checkout-items {
+  margin-bottom: 32px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.checkout-item {
+  display: grid;
+  grid-template-columns: 1fr 80px 80px 80px;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e0e0e0;
+  align-items: center;
+  font-size: 14px;
+}
+
+.checkout-item:last-child {
+  border-bottom: none;
+}
+
+.item-name {
+  font-weight: 500;
+}
+
+.item-qty, .item-price, .item-subtotal {
+  text-align: right;
+}
+
+.checkout-summary {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.summary-total {
+  border-top: 2px solid #ddd;
+  padding-top: 12px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #0066cc;
+  display: flex;
+  justify-content: space-between;
+}
+
+.form-group-checkout {
+  margin-bottom: 24px;
+}
+
+.form-group-checkout label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.form-group-checkout input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.checkout-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.btn-wa {
+  padding: 14px 48px;
+  background: #25d366;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.3s;
+}
+
+.btn-wa:hover {
+  background: #1ea854;
+}
+
+.btn-back {
+  padding: 14px 32px;
+  background: #f0f0f0;
+  color: #333;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+
+.btn-back:hover {
+  background: #e0e0e0;
+}
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+.view-checkout {
+  display: none;
+}
+
+.view-checkout.active {
+  display: flex;
+  flex-direction: column;
+}
+
+.message {
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.message.success {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.clear-search {
+  padding: 12px 16px;
+  background: #f0f0f0;
+  color: #666;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.3s;
+}
+
+.clear-search:hover {
+  background: #e0e0e0;
+}
+
+.form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 80px;
+}
+
+.form-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="header">
+    <div class="logo">
+      <i class="fas fa-shopping-bag"></i>
+      Katalog XCORA
+    </div>
+    <div class="nav-buttons">
+      <button class="tab-btn active" id="bellanja-btn" onclick="switchTab('landing')">
+        <i class="fas fa-home"></i> Belanja
+      </button>
+      <button class="tab-btn" id="admin-btn" onclick="goToLogin()">
+        <i class="fas fa-lock"></i> Login Admin
+      </button>
+    </div>
+  </div>
+
+  <!-- Login Page -->
+  <div id="login" class="view">
+    <div class="main-content">
+      <div class="login-container">
+        <div class="login-header">
+          <h1>Admin Login</h1>
+          <p>Masukkan kredensial Anda untuk mengakses dashboard admin</p>
+        </div>
+
+        <div id="loginError" class="login-error" style="display: none;"></div>
+
+        <!-- <div class="login-info">
+          <strong>Demo Credentials:</strong>
+          Username: admin<br>
+          Password: 123456
+        </div> -->
+
+        <form onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Masukkan username" required autofocus>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Masukkan password" required>
+          </div>
+
+          <button type="submit" class="btn-login">
+            <i class="fas fa-sign-in-alt"></i> Masuk
+          </button>
+
+          <button type="button" class="btn-login" style="background: #666; margin-top: 8px;" onclick="backToShopping()">
+            <i class="fas fa-arrow-left"></i> Kembali Belanja
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Landing Page -->
+  <div id="landing" class="view active">
+    <div class="main-content">
+      <div class="container">
+        <div class="hero">
+          <h1>Selamat Datang di XCORA</h1>
+          <p>Belanja kebutuhan label dan percetakan dengan harga terbaik</p>
+        </div>
+
+        <div class="search-container">
+          <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Cari produk...">
+            <button onclick="filterProducts()">
+              <i class="fas fa-search"></i> Cari
+            </button>
+          </div>
+          <button class="clear-search" id="clearBtn" style="display: none;" onclick="clearSearch()">
+            <i class="fas fa-times"></i> Hapus Filter
+          </button>
+        </div>
+
+        <div id="productsContainer" class="product-grid"></div>
+      </div>
+    </div>
+
+    <!-- Cart Bar -->
+    <div class="cart-bar">
+      <div class="cart-summary">
+        <div class="cart-total-info">
+          <div class="label">Total Belanja:</div>
+          <div class="amount" id="cartTotalPrice">Rp 0</div>
+        </div>
+      </div>
+      <button class="checkout-btn" id="checkoutBtn" onclick="goToCheckout()" disabled>
+        <i class="fas fa-shopping-cart"></i> Checkout (<span id="cartItemCount">0</span>)
+      </button>
+    </div>
+  </div>
+
+  <!-- Admin Page -->
+  <div id="admin" class="view">
+    <div class="container">
+      <div class="admin-header">
+        <h2>Dashboard Admin</h2>
+        <button class="btn-logout" onclick="logout()">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+      
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="switchAdminTab('products')">Produk</button>
+        <button class="admin-tab" onclick="switchAdminTab('form')">Tambah/Edit Produk</button>
+      </div>
+
+      <!-- Products List Tab -->
+      <div id="productsTab" class="admin-tab-content active">
+        <button class="btn-primary" onclick="showAddForm()">+ Tambah Produk Baru</button>
+        <div style="margin-top: 20px;">
+          <div id="adminProductsContainer"></div>
+        </div>
+      </div>
+
+      <!-- Form Tab -->
+      <div id="formTab" class="admin-tab-content" style="display: none;">
+        <div id="formMessage"></div>
+        <form onsubmit="saveProduct(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nama Produk</label>
+              <input type="text" id="productName" required>
+            </div>
+            <div class="form-group">
+              <label>Kategori</label>
+              <select id="productCategory" required>
+                <option value="">Pilih Kategori</option>
+                <option value="Label">Label Termal</option>
+                <option value="Printer">Printer Barcode</option>
+                <option value="Kertas">Kertas Termal</option>
+                <option value="Aksesori">Aksesori</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Harga (Rp)</label>
+              <input type="number" id="productPrice" required min="0">
+            </div>
+            <div class="form-group">
+              <label>Stok</label>
+              <input type="number" id="productStock" required min="0">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Emoji Icon</label>
+            <input type="text" id="productEmoji" placeholder="Contoh: 🏷️" value="📦">
+          </div>
+
+          <div class="form-group">
+            <label>Deskripsi</label>
+            <textarea id="productDescription"></textarea>
+          </div>
+
+          <div style="display: flex; gap: 12px;">
+            <button type="submit" class="btn-primary">Simpan Produk</button>
+            <button type="button" class="btn-secondary" onclick="resetForm()">Reset</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Page -->
+  <div id="checkout" class="view-checkout">
+    <div class="main-content">
+      <div class="container">
+        <div class="checkout-container">
+          <div class="checkout-header">
+            <h1>Konfirmasi Pesanan</h1>
+            <p>Periksa kembali detail pesanan Anda sebelum melanjutkan</p>
+          </div>
+
+          <div class="checkout-items" id="checkoutItemsList"></div>
+
+          <div class="checkout-summary">
+            <div class="summary-row">
+              <span>Subtotal:</span>
+              <span id="subtotalAmount">Rp 0</span>
+            </div>
+            <div class="summary-total">
+              <span>Total Harga:</span>
+              <span id="totalAmount">Rp 0</span>
+            </div>
+          </div>
+
+          <div class="form-group-checkout">
+            <label for="buyerName">Nama Pembeli *</label>
+            <input type="text" id="buyerName" placeholder="Masukkan nama lengkap Anda" required>
+          </div>
+
+          <div class="checkout-actions">
+            <button class="btn-wa" onclick="orderViaWhatsapp()">
+              <i class="fab fa-whatsapp"></i> Pesan via WhatsApp
+            </button>
+            <button class="btn-back" onclick="backToShopping()">
+              <i class="fas fa-arrow-left"></i> Kembali Belanja
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Data Management
+let allProducts = [];
+let cartItems = [];
+let editingId = null;
+let isFiltered = false;
+let isAdmin = false;
+
+// Initialize
+function init() {
+  loadProducts();
+  loadAdminSession();
+  renderLandingPage();
+  updateCartUI();
+}
+
+function loadAdminSession() {
+  const adminSession = localStorage.getItem('megamartAdmin');
+  isAdmin = adminSession === 'true';
+}
+
+function saveAdminSession(value) {
+  localStorage.setItem('megamartAdmin', value);
+  isAdmin = value === 'true';
+}
+
+function loadProducts() {
+  const saved = localStorage.getItem('megamartProducts');
+  if (saved) {
+    allProducts = JSON.parse(saved);
+  } else {
+    allProducts = [
+      { id: 1, name: 'Thermal Label Roll 100x150', category: 'Label', price: 85000, stock: 50, emoji: '🏷️', desc: 'Kertas label termal berkualitas tinggi' },
+      { id: 2, name: 'Barcode Printer TSC', category: 'Printer', price: 2500000, stock: 5, emoji: '🖨️', desc: 'Printer barcode profesional' },
+      { id: 3, name: 'Thermal Paper A4', category: 'Kertas', price: 125000, stock: 100, emoji: '📄', desc: 'Kertas termal A4 premium' },
+      { id: 4, name: 'Honeycomb Paper', category: 'Aksesori', price: 45000, stock: 200, emoji: '🎁', desc: 'Kertas pelindung honeycomb' },
+    ];
+    saveProducts();
+  }
+  
+  const saved2 = localStorage.getItem('megamartCart');
+  if (saved2) {
+    cartItems = JSON.parse(saved2);
+  }
+}
+
+function saveProducts() {
+  localStorage.setItem('megamartProducts', JSON.stringify(allProducts));
+}
+
+function saveCart() {
+  localStorage.setItem('megamartCart', JSON.stringify(cartItems));
+}
+
+// Login
+function goToLogin() {
+  if (isAdmin) {
+    switchTab('admin');
+  } else {
+    switchTab('login');
+  }
+}
+
+function handleLogin(e) {
+  e.preventDefault();
+  
+  const username = document.getElementById('username').value.trim();
+  const password = document.getElementById('password').value.trim();
+  const errorDiv = document.getElementById('loginError');
+  
+  // Simple authentication (hardcoded for demo)
+  if (username === 'admin' && password === '123456') {
+    saveAdminSession('true');
+    errorDiv.style.display = 'none';
+    document.getElementById('username').value = '';
+    document.getElementById('password').value = '';
+    switchTab('admin');
+    renderAdminPage();
+    updateHeaderButton();
+  } else {
+    errorDiv.textContent = 'Username atau password salah!';
+    errorDiv.style.display = 'block';
+  }
+}
+
+function logout() {
+  if (confirm('Anda yakin ingin logout?')) {
+    saveAdminSession('false');
+    updateHeaderButton();
+    switchTab('landing');
+  }
+}
+
+function updateHeaderButton() {
+  const btn = document.getElementById('admin-btn');
+  if (isAdmin) {
+    btn.textContent = '';
+    btn.innerHTML = '<i class="fas fa-sign-out-alt"></i> Logout';
+    btn.classList.add('active');
+    btn.onclick = function() { logout(); };
+  } else {
+    btn.textContent = '';
+    btn.innerHTML = '<i class="fas fa-lock"></i> Login Admin';
+    btn.classList.remove('active');
+    btn.onclick = function() { goToLogin(); };
+  }
+}
+
+// Tab Switching
+function switchTab(tab) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.view-checkout').forEach(v => v.classList.remove('active'));
+  document.getElementById(tab).classList.add('active');
+  
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  if (tab !== 'checkout') {
+    event.target.closest('.tab-btn')?.classList.add('active');
+  }
+  
+  if (tab === 'landing') renderLandingPage();
+  if (tab === 'admin') renderAdminPage();
+}
+
+function switchAdminTab(tab) {
+  document.querySelectorAll('.admin-tab-content').forEach(c => c.style.display = 'none');
+  document.getElementById(tab + 'Tab').style.display = 'block';
+  
+  document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+// Landing Page
+function renderLandingPage() {
+  const container = document.getElementById('productsContainer');
+  container.innerHTML = allProducts.map(p => {
+    const cartItem = cartItems.find(c => c.id === p.id);
+    const qty = cartItem ? cartItem.qty : 0;
+    
+    return `
+      <div class="product-card">
+        <div class="product-image">
+          ${p.emoji}
+          <div class="badge">STOK ${p.stock}</div>
+        </div>
+        <div class="product-info">
+          <div class="product-name">${p.name}</div>
+          <div class="product-category">${p.category}</div>
+          <div class="product-price">Rp ${p.price.toLocaleString('id-ID')}</div>
+          <div class="product-qty-control">
+            <div class="qty-input">
+              <button type="button" onclick="changeQty(${p.id}, -1)">−</button>
+              <span>${qty}</span>
+              <button type="button" onclick="changeQty(${p.id}, 1)">+</button>
+            </div>
+            <span style="font-size: 12px; color: #0066cc; font-weight: 500;">
+              ${qty > 0 ? `Rp ${(p.price * qty).toLocaleString('id-ID')}` : 'Rp 0'}
+            </span>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function changeQty(id, change) {
+  const product = allProducts.find(p => p.id === id);
+  let cart = cartItems.find(c => c.id === id);
+  
+  if (!cart && change > 0) {
+    cartItems.push({ ...product, qty: 1 });
+  } else if (cart) {
+    cart.qty += change;
+    if (cart.qty <= 0) {
+      cartItems = cartItems.filter(c => c.id !== id);
+    }
+  }
+  
+  saveCart();
+  updateCartUI();
+  renderLandingPage();
+}
+
+function updateCartUI() {
+  const count = cartItems.reduce((sum, item) => sum + item.qty, 0);
+  const total = cartItems.reduce((sum, item) => sum + (item.price * item.qty), 0);
+  
+  document.getElementById('cartItemCount').textContent = count;
+  document.getElementById('cartTotalPrice').textContent = `Rp ${total.toLocaleString('id-ID')}`;
+  document.getElementById('checkoutBtn').disabled = count === 0;
+}
+
+// Admin Page
+function renderAdminPage() {
+  const container = document.getElementById('adminProductsContainer');
+  if (allProducts.length === 0) {
+    container.innerHTML = '<div class="empty-state"><i class="fas fa-box"></i><p>Belum ada produk</p></div>';
+    return;
+  }
+  
+  container.innerHTML = `
+    <div class="table-container">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Produk</th>
+            <th>Kategori</th>
+            <th>Harga</th>
+            <th>Stok</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${allProducts.map(p => `
+            <tr>
+              <td>${p.emoji} ${p.name}</td>
+              <td>${p.category}</td>
+              <td>Rp ${p.price.toLocaleString('id-ID')}</td>
+              <td>${p.stock}</td>
+              <td>
+                <button class="btn-primary" onclick="editProduct(${p.id})" style="padding: 6px 12px; font-size: 12px; margin-right: 6px;">Edit</button>
+                <button class="btn-delete" onclick="deleteProduct(${p.id})">Hapus</button>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+// Form Handling
+function showAddForm() {
+  resetForm();
+  switchAdminTab('form');
+}
+
+function editProduct(id) {
+  const product = allProducts.find(p => p.id === id);
+  if (!product) return;
+  
+  editingId = id;
+  document.getElementById('productName').value = product.name;
+  document.getElementById('productCategory').value = product.category;
+  document.getElementById('productPrice').value = product.price;
+  document.getElementById('productStock').value = product.stock;
+  document.getElementById('productEmoji').value = product.emoji;
+  document.getElementById('productDescription').value = product.desc;
+  
+  switchAdminTab('form');
+}
+
+function saveProduct(e) {
+  e.preventDefault();
+  
+  const formData = {
+    name: document.getElementById('productName').value,
+    category: document.getElementById('productCategory').value,
+    price: parseInt(document.getElementById('productPrice').value),
+    stock: parseInt(document.getElementById('productStock').value),
+    emoji: document.getElementById('productEmoji').value,
+    desc: document.getElementById('productDescription').value
+  };
+  
+  if (editingId) {
+    const idx = allProducts.findIndex(p => p.id === editingId);
+    allProducts[idx] = { ...allProducts[idx], ...formData };
+    showMessage('Produk berhasil diperbarui!', 'success');
+    editingId = null;
+  } else {
+    allProducts.push({
+      id: Date.now(),
+      ...formData
+    });
+    showMessage('Produk berhasil ditambahkan!', 'success');
+  }
+  
+  saveProducts();
+  resetForm();
+  renderAdminPage();
+  setTimeout(() => switchAdminTab('products'), 1000);
+}
+
+function deleteProduct(id) {
+  if (!confirm('Yakin ingin menghapus produk ini?')) return;
+  allProducts = allProducts.filter(p => p.id !== id);
+  cartItems = cartItems.filter(c => c.id !== id);
+  saveProducts();
+  saveCart();
+  updateCartUI();
+  renderAdminPage();
+}
+
+function resetForm() {
+  document.querySelector('form').reset();
+  editingId = null;
+  document.getElementById('productEmoji').value = '📦';
+  document.getElementById('formMessage').innerHTML = '';
+}
+
+function showMessage(msg, type) {
+  document.getElementById('formMessage').innerHTML = `<div class="message ${type}">${msg}</div>`;
+}
+
+// Search & Filter
+function filterProducts() {
+  const search = document.getElementById('searchInput').value.toLowerCase().trim();
+  
+  if (!search) {
+    clearSearch();
+    return;
+  }
+  
+  const filtered = allProducts.filter(p => 
+    p.name.toLowerCase().includes(search) || 
+    p.category.toLowerCase().includes(search)
+  );
+  
+  const container = document.getElementById('productsContainer');
+  if (filtered.length === 0) {
+    container.innerHTML = '<div class="empty-state" style="grid-column: 1/-1;"><i class="fas fa-search"></i><p>Produk tidak ditemukan</p></div>';
+  } else {
+    container.innerHTML = filtered.map(p => {
+      const cartItem = cartItems.find(c => c.id === p.id);
+      const qty = cartItem ? cartItem.qty : 0;
+      
+      return `
+        <div class="product-card">
+          <div class="product-image">
+            ${p.emoji}
+            <div class="badge">STOK ${p.stock}</div>
+          </div>
+          <div class="product-info">
+            <div class="product-name">${p.name}</div>
+            <div class="product-category">${p.category}</div>
+            <div class="product-price">Rp ${p.price.toLocaleString('id-ID')}</div>
+            <div class="product-qty-control">
+              <div class="qty-input">
+                <button type="button" onclick="changeQty(${p.id}, -1)">−</button>
+                <span>${qty}</span>
+                <button type="button" onclick="changeQty(${p.id}, 1)">+</button>
+              </div>
+              <span style="font-size: 12px; color: #0066cc; font-weight: 500;">
+                ${qty > 0 ? `Rp ${(p.price * qty).toLocaleString('id-ID')}` : 'Rp 0'}
+              </span>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+  
+  isFiltered = true;
+  document.getElementById('clearBtn').style.display = 'block';
+}
+
+function clearSearch() {
+  document.getElementById('searchInput').value = '';
+  document.getElementById('clearBtn').style.display = 'none';
+  isFiltered = false;
+  renderLandingPage();
+}
+
+// Checkout
+function goToCheckout() {
+  if (cartItems.length === 0) return;
+  
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.view-checkout').forEach(v => v.classList.remove('active'));
+  document.getElementById('checkout').classList.add('active');
+  
+  renderCheckoutPage();
+}
+
+function renderCheckoutPage() {
+  const itemsHTML = cartItems.map(item => `
+    <div class="checkout-item">
+      <div class="item-name">${item.emoji} ${item.name}</div>
+      <div class="item-qty">${item.qty}x</div>
+      <div class="item-price">Rp ${item.price.toLocaleString('id-ID')}</div>
+      <div class="item-subtotal">Rp ${(item.price * item.qty).toLocaleString('id-ID')}</div>
+    </div>
+  `).join('');
+  
+  document.getElementById('checkoutItemsList').innerHTML = itemsHTML;
+  
+  const subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.qty), 0);
+  document.getElementById('subtotalAmount').textContent = `Rp ${subtotal.toLocaleString('id-ID')}`;
+  document.getElementById('totalAmount').textContent = `Rp ${subtotal.toLocaleString('id-ID')}`;
+  
+  document.getElementById('buyerName').value = '';
+}
+
+function orderViaWhatsapp() {
+  const name = document.getElementById('buyerName').value.trim();
+  
+  if (!name) {
+    alert('Mohon isi nama pembeli terlebih dahulu');
+    document.getElementById('buyerName').focus();
+    return;
+  }
+  
+  const items = cartItems.map(item => 
+    `• ${item.emoji} ${item.name} x${item.qty} = Rp ${(item.price * item.qty).toLocaleString('id-ID')}`
+  ).join('\n');
+  
+  const total = cartItems.reduce((sum, item) => sum + (item.price * item.qty), 0);
+  
+  const message = `Halo, saya ingin membuat pesanan:\n\n${items}\n\n*Total: Rp ${total.toLocaleString('id-ID')}*\n\nNama: ${name}\n\nTerima kasih!`;
+  
+  const whatsappURL = `https://wa.me/6281175500095?text=${encodeURIComponent(message)}`;
+  
+  window.open(whatsappURL, '_blank');
+}
+
+function backToShopping() {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.view-checkout').forEach(v => v.classList.remove('active'));
+  document.getElementById('landing').classList.add('active');
+  document.getElementById('bellanja-btn').classList.add('active');
+}
+
+// Start
+init();
+</script>
+
+</body>
+</html>
